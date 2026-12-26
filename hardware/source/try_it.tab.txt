@@ -1,0 +1,23 @@
+{"title": "Try it", "show": "world", "format": "4.159", "physics": 8, "result": "illustrated",
+ "about": "Signal by a simple rule from the distance. Real rooms and bodies change it a lot, and the reader waits 20 s.",
+ "place": {"like": "garage", "wall": "80 mm"},
+ "design": {"fixed": true, "at": [0, 0, "1.55 m"], "turn": ["-90 deg", 0, "180 deg"]},
+ "props": {
+  "wall board": {"material": "Plywood", "fixed": true, "shapes": [{"box": ["900 mm", "18 mm", "700 mm"], "at": [0, "9.5 mm", "1500 mm"], "color": "#e7e3da"}]},
+  "tool case": {"material": "ABS", "mass": "2 kg", "at": ["-550 mm", "-550 mm", 0], "shapes": [
+   {"box": ["380 mm", "170 mm", "190 mm"], "at": [0, 0, "95 mm"], "color": "#e07b2a"},
+   {"box": ["160 mm", "22 mm", "22 mm"], "at": [0, 0, "239 mm"], "color": "#2b2f36"},
+   {"box": ["20 mm", "22 mm", "40 mm"], "at": ["-70 mm", 0, "209 mm"], "color": "#2b2f36"},
+   {"box": ["20 mm", "22 mm", "40 mm"], "at": ["70 mm", 0, "209 mm"], "color": "#2b2f36"},
+   {"cylinder": ["18 mm", "8 mm"], "at": ["120 mm", "-89 mm", "120 mm"], "turn": ["90 deg", 0, 0], "color": "#2f7fa8"}]}},
+ "electronics": {
+  "sensors": {"gap_now": {"track": "tool case", "from": ["design", "21 mm", "67 mm", "12 mm"]}},
+  "loop": {"signal": "round(0 - 68 - 17.37 * ln(max(gap_now, 5 cm) / 1 m))", "here": "if(signal >= -80, 1, if(signal < -86, 0, here))"},
+  "outputs": []},
+ "readouts": [{"name": "Tag's signal", "signal": "signal", "unit": "dBm"}, {"name": "Tags in this room", "signal": "here", "unit": "of 1"}, {"name": "Distance", "signal": "gap_now", "shownAs": "length (m)"}],
+ "camera": {"from": ["12 deg", "8 deg"], "at": ["-1500 mm", "-400 mm", "950 mm"], "span": "5 m"},
+ "scenes": [
+  {"title": "Carry it away", "duration": "12 s", "expect": ["design stays upright"],
+   "actors": {"ann": {"model": "woman", "at": ["-600 mm", "-1050 mm", 0], "facing": "90 deg"}},
+   "steps": [{"t": "0.5 s", "for": "1.2 s", "carry": "tool case", "by": "ann.hand_r", "to": ["ann", "330 mm", "-260 mm", "480 mm"], "hold": "999 s", "button": "Take the case away"},
+    {"t": "2.2 s", "for": "6 s", "actor": "ann", "to": ["-3500 mm", "-700 mm", 0]}]}]}

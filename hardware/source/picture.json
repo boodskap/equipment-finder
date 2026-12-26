@@ -1,0 +1,281 @@
+{
+ "model": "model.json",
+ "out": "../../docs/images",
+ "looks": {
+  "pack": "blue",
+  "cover": "blue",
+  "lock": "teal",
+  "cell": "lipo",
+  "charger": "pcb",
+  "radio": "xiao_radio:90",
+  "plug": "grey",
+  "buzzer": "pcb",
+  "button": "red"
+ },
+ "cutaway": {
+  "turn": {
+   "z": 180,
+   "x": 90
+  },
+  "cut": [
+   "lid",
+   "pack",
+   "case"
+  ],
+  "plane": {
+   "axis": "z",
+   "at": 20.6,
+   "remove": "+"
+  },
+  "hide": [
+   "lock",
+   "button"
+  ],
+  "view": [
+   0.38,
+   -1,
+   0.12
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     330,
+     250,
+     16
+    ],
+    "at": [
+     0,
+     95,
+     -8.2
+    ],
+    "look": "wall"
+   },
+   {
+    "name": "shelf",
+    "box": [
+     300,
+     10,
+     90
+    ],
+    "at": [
+     0,
+     190,
+     45
+    ],
+    "look": "wood"
+   },
+   {
+    "name": "tool",
+    "box": [
+     110,
+     60,
+     55
+    ],
+    "at": [
+     55,
+     155,
+     45
+    ],
+    "look": "orange"
+   },
+   {
+    "name": "tool_handle",
+    "box": [
+     50,
+     7,
+     14
+    ],
+    "at": [
+     55,
+     117,
+     45
+    ],
+    "look": "dark"
+   },
+   {
+    "name": "tool_post",
+    "box": [
+     7,
+     10,
+     14
+    ],
+    "at": [
+     33,
+     121,
+     45
+    ],
+    "look": "dark"
+   },
+   {
+    "name": "tool_post2",
+    "box": [
+     7,
+     10,
+     14
+    ],
+    "at": [
+     77,
+     121,
+     45
+    ],
+    "look": "dark"
+   },
+   {
+    "name": "tag",
+    "cylinder": [
+     14,
+     7
+    ],
+    "axis": "z",
+    "at": [
+     72,
+     152,
+     76
+    ],
+    "look": "blue"
+   },
+   {
+    "name": "cable_in",
+    "cylinder": [
+     1.8,
+     18
+    ],
+    "axis": "x",
+    "at": [
+     -25,
+     66,
+     11
+    ],
+    "look": "dark"
+   },
+   {
+    "name": "cable_up",
+    "cylinder": [
+     1.8,
+     10
+    ],
+    "axis": "z",
+    "at": [
+     -33,
+     66,
+     15
+    ],
+    "look": "dark"
+   },
+   {
+    "name": "cable_out",
+    "cylinder": [
+     1.8,
+     82
+    ],
+    "axis": "x",
+    "at": [
+     -74,
+     66,
+     18.4
+    ],
+    "look": "dark"
+   }
+  ],
+  "labels": {
+   "radio": [
+    "XIAO + LoRa radio",
+    "hears tags, reports"
+   ],
+   "plug": [
+    "USB plug",
+    "from a phone charger"
+   ],
+   "cell": [
+    "LiPo battery",
+    "for power cuts",
+    "l"
+   ],
+   "charger": [
+    "Charger board",
+    "in the pack"
+   ],
+   "buzzer": [
+    "Buzzer board",
+    "answers the button"
+   ],
+   "case": [
+    "Case",
+    "screwed to the wall"
+   ],
+   "tag": [
+    "Bluetooth tag",
+    "on the thing to find"
+   ]
+  }
+ },
+ "exploded": {
+  "hide": [
+   "plug"
+  ],
+  "view": [
+   -0.5,
+   1,
+   0.75
+  ],
+  "rows": [
+   "lock",
+   [
+    "lid",
+    "pack"
+   ],
+   "button",
+   [
+    "radio",
+    "buzzer",
+    "cell",
+    "charger"
+   ],
+   "cover",
+   "case"
+  ],
+  "labels": {
+   "lock": [
+    "Turning bar",
+    "printed, holds the pack"
+   ],
+   "lid": [
+    "Lid",
+    "printed, 4 screws"
+   ],
+   "pack": [
+    "Battery pack shell",
+    "printed, snaps out"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "cell": [
+    "LiPo battery",
+    "103450, 1800 mAh, protected"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C, protected"
+   ],
+   "cover": [
+    "Battery pack cover",
+    "printed, 3 screws"
+   ],
+   "case": [
+    "Case",
+    "printed"
+   ],
+   "buzzer": [
+    "Buzzer board",
+    "active, 3.3 to 5 V"
+   ],
+   "button": [
+    "Push button",
+    "PBS-110, 7 mm thread"
+   ]
+  }
+ }
+}

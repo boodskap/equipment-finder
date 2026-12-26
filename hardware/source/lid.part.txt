@@ -1,0 +1,37 @@
+partdown 3
+part "Lid" {
+  use case = part("case.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "ASA"
+  let room = case.room
+  let width = room + 2.6 mm
+  // Covers the electronics bay, level with the pack's face
+  sketch plan on xy(21.6 mm) { outline = rect(82.8 mm, width, center: [0, 40.6 mm + width / 2]) }
+  plate = extrude(plan, 2 mm)
+  far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
+  soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)
+  screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
+  // The screw of the pack's lock goes through here into the case
+  lock_hole = hole(plate.top, at: [[case.lock_x, 45.8 mm]], d: 3.3 mm)
+  // Slots that let the buzzer be heard
+  sketch sound_plan on plate.top { slots = repeat(rect(2 mm, 9 mm, corner: 0.9 mm), at: [[-18 mm, 82 mm], [-14 mm, 82 mm], [-10 mm, 82 mm], [-6 mm, 82 mm], [-2 mm, 82 mm]]) }
+  sound_slots = cut(sound_plan)
+  // Hole for the button that adds a tag. It sits beside the circuit board, because it reaches far down
+  button_hole = hole(plate.top, at: [[22 mm, 83 mm]], d: 7.2 mm)
+  // The words read right with the battery pack at the top
+  sketch words_plan on plate.top {
+    name = move(turn(text("EQUIPMENT FINDER", height: 4.6 mm, font: bold, at: [0, 0], align: center), 180 deg), by: [0, 57.5 mm])
+    here = move(turn(text("TAG", height: 3.4 mm, font: bold, at: [0, 0], align: center), 180 deg), by: [22 mm, 69 mm])
+    add = move(turn(text("ADD", height: 3.4 mm, font: bold, at: [0, 0], align: center), 180 deg), by: [11.5 mm, 84.7 mm])
+  }
+  words = cut(words_plan, depth: 0.6 mm)
+  // Ring over the Bluetooth antenna, where a new tag is held
+  sketch ring_plan on plate.top { ring = circle(d: 16 mm, center: [22 mm, 67.3 mm]) - circle(d: 14.4 mm, center: [22 mm, 67.3 mm]) }
+  ring = cut(ring_plan, depth: 0.6 mm)
+
+  frame button_seat = place(origin: [22 mm, 83 mm, 23.6 mm], z: [0, 0, 1])
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.bottom, at: [0, 50 mm])
+}
