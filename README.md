@@ -4,6 +4,10 @@ Finds which **room** a thing is in. You put a small bought Bluetooth tag on each
 
 <img src="docs/images/front.png" width="380" alt="Front of the equipment finder: battery pack at the top with its turning bar, below it the lid with its name, a ring marked TAG, a red button marked ADD and the slots of the buzzer">
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept, meant for a company to take and develop into a finished product. The program compiles and its logic is tested on a computer, but nothing has been printed, wired or run on real boards yet, and no tag has been tried with it. Have someone qualified check the design and the wiring before you use it.
 
@@ -168,9 +172,7 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free. D7 is not used
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#equipment-finder).
 
 The board replaces the wiring above and the buzzer board. The radio boards are the same bought ones, and the program does not change.
 
